@@ -2,24 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
   "app_specific_configuration_path": "$Env:KOMOREBI_CONFIG_HOME/applications.json",
   "window_hiding_behaviour": "Cloak",
-  "cross_monitor_move_behaviour": "Insert",
   "default_workspace_padding": 0,
   "default_container_padding": 3,
   "border": true,
-  "border_implementation": "Windows",
+  "border_implementation": "Komorebi",
   "border_style": "System",
-  "border_width": 0,
+  "border_width": 2,
   "border_offset": 0,
+  "border_radius": 8,
+
 
   "theme": {
     "palette": "Base16",
-    "name": "BlackMetal",
-    "unfocused_border": "Base03",
-    "bar_accent": "Base0D"
+    "name": "GruvboxMaterialDarkHard"
   },
   
   "mouse_follows_focus": false,
-  "transparency": false,
+  "transparency": true,
   "transparency_alpha": 240,
   "transparency_ignore_rules": [
     {
@@ -47,7 +46,7 @@
         "width": 200,
         "font_size": 16
     }
-  },
+  }, 
 
   "monitors": [
     {
@@ -57,10 +56,20 @@
           "layout": "BSP"
         },
         {
-          "name": "Chat",
+          "name": "Work",
           "layout": "BSP",
           "workspace_rules": [
             { "kind": "Exe", 
+              "id": "Obsidian.exe", 
+              "matching_strategy": "Equals" 
+            }
+          ]
+        },
+        {
+          "name": "Chat",
+          "layout": "BSP",
+          "workspace_rules": [
+            { "kind": "Exe",
               "id": "Zalo.exe", 
               "matching_strategy": "Equals" 
             },
@@ -68,9 +77,15 @@
               "id": "Discord.exe", 
               "matching_strategy": "Equals" 
             },
-            { "kind": "Title", 
+            { 
+              "kind": "Title", 
               "id": "Messenger", 
               "matching_strategy": "Contains" 
+            },
+            {
+              "kind": "Title",
+              "id": "Zalo",
+              "matching_strategy":"StartsWith"
             }
           ]
         },
@@ -82,6 +97,11 @@
               "kind": "Title", 
               "id": "YouTube Music", 
               "matching_strategy": "StartsWith" 
+            },
+            {
+              "kind": "Exe",
+              "id": "harmonoid.exe",
+              "matching_strategy": "Equals"
             },
             { 
               "kind": "Title", 
@@ -96,15 +116,7 @@
           ]
         },
         {
-          "name": "IV",
-          "layout": "BSP"
-        },
-        {
           "name": "V",
-          "layout": "BSP"
-        },
-        {
-          "name": "VI",
           "layout": "BSP"
         }
       ]
@@ -120,6 +132,11 @@
     {
       "kind": "Title",
       "id": "Picture in picture",
+      "matching_strategy":"Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "mpv.exe",
       "matching_strategy":"Equals"
     }
   ],
@@ -164,6 +181,16 @@
       "kind": "Exe",
       "id": "th07.exe",
       "matching_strategy": "StartsWith"
+    },
+        {
+      "kind": "Exe",
+      "id": "Th07.exe",
+      "matching_strategy": "StartsWith"
+    },
+    {
+      "kind": "Exe",
+      "id": "Glossarion",
+      "matching_strategy":"StartsWith"
     },
     {
       "kind": "Title",

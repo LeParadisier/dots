@@ -1,1223 +1,1973 @@
-﻿/* ============================================================
-   ROOT VARIABLES
-   ============================================================ */
+/*
+ * Hybrid YASB Theme — Current dimensions & font + Catelier Lite (Catppuccin Mocha)
+ *
+ * Palette & hierarchy:
+ *   Catppuccin Mocha pills, crisp radii, and subtle borders from Catelier,
+ *   paired with distinct Catppuccin icon colors inspired by Current.
+ *   State overrides: red = critical / power, peach = low battery / notifications,
+ *   sapphire = charging, mauve (--accent) = focus / active.
+ */
+
+/* ── Catppuccin Mocha Palette ── */
 :root {
-    /* Catppuccin Palette */
-    --rosewater: #f5e0dc;
-    --flamingo:  #f2cdcd;
-    --pink:      #f5c2e7;
-    --mauve:     #cba6f7;
-    --red:       #f38ba8;
-    --maroon:    #eba0ac;
-    --peach:     #fab387;
-    --yellow:    #f9e2af;
-    --green:     #a6e3a1;
-    --teal:      #94e2d5;
-    --sky:       #89dceb;
-    --sapphire:  #74c7ec;
-    --blue:      #89b4fa;
-    --lavender:  #b4befe;
-    --text:      #cdd6f4;
-    --subtext1:  #bac2de;
-    --subtext0:  #a6adc8;
-    --overlay2:  #9399b2;
-    --overlay1:  #7f849c;
-    --overlay0:  #6c7086;
-    --surface2:  #585b70;
-    --surface1:  #45475a;
-    --surface0:  #282936;
-    --base:      #1e1e2e;
-    --mantle:    rgba(24, 24, 37, 0.5);
-    --crust:     rgba(17, 17, 27, 0.5);
+  --rosewater: #f5e0dc;
+  --rosewater-rgb: 245, 224, 220;
+  --flamingo: #f2cdcd;
+  --flamingo-rgb: 242, 205, 205;
+  --pink: #f5c2e7;
+  --pink-rgb: 245, 194, 231;
+  --mauve: #cba6f7;
+  --mauve-rgb: 203, 166, 247;
+  --red: #f38ba8;
+  --red-rgb: 243, 139, 168;
+  --maroon: #eba0ac;
+  --maroon-rgb: 235, 160, 172;
+  --peach: #fab387;
+  --peach-rgb: 250, 179, 135;
+  --yellow: #f9e2af;
+  --yellow-rgb: 249, 226, 175;
+  --green: #a6e3a1;
+  --green-rgb: 166, 227, 161;
+  --teal: #94e2d5;
+  --teal-rgb: 148, 226, 213;
+  --sky: #89dceb;
+  --sky-rgb: 137, 220, 235;
+  --sapphire: #74c7ec;
+  --sapphire-rgb: 116, 199, 236;
+  --blue: #89b4fa;
+  --blue-rgb: 137, 180, 250;
+  --lavender: #b4befe;
+  --lavender-rgb: 180, 190, 254;
+  --text: #cdd6f4;
+  --text-rgb: 205, 214, 244;
+  --subtext1: #bac2de;
+  --subtext1-rgb: 186, 194, 222;
+  --subtext0: #a6adc8;
+  --subtext0-rgb: 166, 173, 200;
+  --overlay2: #9399b2;
+  --overlay2-rgb: 147, 153, 178;
+  --overlay1: #7f849c;
+  --overlay1-rgb: 127, 132, 156;
+  --overlay0: #6c7086;
+  --overlay0-rgb: 108, 112, 134;
+  --surface2: #585b70;
+  --surface2-rgb: 88, 91, 112;
+  --surface1: #45475a;
+  --surface1-rgb: 69, 71, 90;
+  --surface0: #313244;
+  --surface0-rgb: 49, 50, 68;
+  --base: #1e1e2e;
+  --base-rgb: 30, 30, 46;
+  --mantle: #181825;
+  --mantle-rgb: 24, 24, 37;
+  --crust: #11111b;
+  --crust-rgb: 17, 17, 27;
 
-    /* YASB Alpha Variables */
+  /* Roles */
+  --bar-rgb: var(--crust-rgb);
+  --pill-rgb: 31, 32, 45;
+  --pill-bg: rgba(var(--pill-rgb), var(--pill-glass));
+  --popup: var(--mantle);
+  --popup-rgb: var(--mantle-rgb);
 
-    --yasb-white-alpha-10: rgba(255, 255, 255, 0.1);
-    --yasb-white-alpha-15: rgba(255, 255, 255, 0.15);
-    --yasb-white-alpha-20: rgba(255, 255, 255, 0.2);
-    --yasb-white-alpha-30: rgba(255, 255, 255, 0.3);
-    --yasb-white-alpha-40: rgba(255, 255, 255, 0.4);
-    --yasb-white-alpha-70: rgba(255, 255, 255, 0.7);
-    --yasb-fg:             rgba(255, 255, 255, 0.9);
-    --yasb-fg-muted:       rgb(134, 134, 134);
+  --fg: var(--text);
+  --fg-soft: var(--subtext1);
+  --fg-secondary: var(--subtext0);
+  --fg-muted: var(--overlay2);
+  --fg-subtle: var(--overlay1);
+  --fg-faint: var(--overlay0);
+
+  --accent: var(--mauve);
+  --accent-rgb: var(--mauve-rgb);
+  --on-accent: var(--crust);
+
+  /* Solid Mocha (100% opaque, matching Catelier default) */
+  --bar-glass: 1;
+  --pill-glass: 1;
+
+  /* Fonts — Current's tuned JetBrainsMono NFP across the bar */
+  --font-text: "JetBrainsMono NFP";
+  --font-mono: "JetBrainsMono NFP";
+  --font-icon: "JetBrainsMono NFP";
+
+  /* Shape — Catelier crisp radii */
+  --radius-outer: 8px;
+  --radius-pill: 6px;
+  --radius-item: 4px;
 }
 
-/* ============================================================
-   GLOBAL
-   ============================================================ */
+/* ───────────────────────────── Base ───────────────────────────── */
+
 * {
-    font-size: 12px;
-    color: var(--text);
-    font-weight: 600;
-    font-family: "JetBrainsMono NFP";
+  font-family: var(--font-text);
+  font-size: 12px;
+  color: var(--fg);
+  font-weight: 600;
 }
 
-.icon { 
-    font-size: 16px;
-}
-
-/* ============================================================
-   BAR
-   ============================================================ */
 .yasb-bar {
-    background-color: var(--crust);
-    padding: 0 6px;
-    margin: 0;
+  background-color: rgba(var(--bar-rgb), var(--bar-glass));
+  border-radius: var(--radius-outer);
+  padding: 0 4px;
 }
 
-/* ============================================================
-   WIDGET (base)
-   ============================================================ */
+.container-left,
+.container-center,
+.container-right {
+  margin: 0;
+  padding: 0;
+}
+
 .widget {
-    padding: 0 6px;
-    margin: 4px 2;
-    border-radius: 12px;
+  padding: 0;
+  margin: 0;
 }
-.widget .icon {
-    padding: 0 2px;
+
+.widget .widget-container {
+  padding: 0 5px;
+  margin: 0;
+  background-color: transparent;
+  border-radius: var(--radius-item);
 }
+
 .widget .label {
-    padding: 0 2px;
-}
-.widget .label-alt {
-    padding: 0px 2px;
+  padding: 0;
 }
 
-/* ============================================================
-   TOOLTIP
-   ============================================================ */
-.tooltip {
-    background-color: var(--crust);
-    border-radius: 4px;
-    color: var(--yasb-fg);
-    padding: 5px 10px;
-    font-size: 12px;
-    margin-top: 4px;
-    border: 1px solid var(--mantle);
+.icon {
+  font-family: var(--font-icon);
+  font-size: 16px;
+  padding: 0 4px 0 0;
 }
 
-/* ============================================================
-   CONTEXT MENU
-   ============================================================ */
-.context-menu,
-.context-menu .menu-checkbox {
-    background-color: var(--crust);
-    padding: 4px 0;
-    font-size: 12px;
-    color: var(--yasb-fg);
-}
-.context-menu {
-    border-radius: 8px;
-    border: 1px solid var(--crust);
-}
-.context-menu::right-arrow {
-    width: 8px;
-    height: 8px;
-    padding-right: 24px;
-}
-.context-menu::item,
-.context-menu .menu-checkbox {
-    background-color: transparent;
-    padding: 6px 12px;
-    margin: 2px 6px;
-    border-radius: 6px;
-    min-width: 100px;
-}
-.context-menu::item:selected,
-.context-menu .menu-checkbox:hover {
-    background-color: var(--yasb-white-alpha-10);
-    color: #fff;
-}
-.context-menu::separator {
-    height: 1px;
-    background-color: #404040;
-    margin: 4px 8px;
-}
-.context-menu::item:disabled {
-    color: #666;
-    background-color: transparent;
-}
-.context-menu .menu-checkbox .checkbox {
-    border: none;
-    padding: 8px 16px;
-    font-size: 12px;
-    margin: 0;
-    color: var(--yasb-fg);
-}
-.context-menu .submenu::item:disabled {
-    margin: 0;
-    padding-left: 16px;
-}
-.context-menu .menu-checkbox .checkbox:unchecked {
-    color: var(--yasb-fg);
-}
-.context-menu .menu-checkbox .checkbox::indicator {
-    width: 12px;
-    height: 12px;
-    margin-left: 0;
-    margin-right: 8px;
-}
-.context-menu .menu-checkbox .checkbox::indicator:unchecked {
-    background: #444;
-    border-radius: 2px;
-}
-.context-menu .menu-checkbox .checkbox::indicator:checked {
-    background: #4a90e2;
-    border-radius: 2px;
-}
-.context-menu .menu-checkbox .checkbox:focus { 
-    outline: none; 
+/* ───────────────────────────── Pills (grouper) ───────────────────────────── */
+
+.wm-pill .container,
+.time-pill .container,
+.status-pill .container,
+.controls-pill .container {
+  background-color: var(--pill-bg);
+  border-radius: var(--radius-pill);
+  padding: 0 5px;
+  margin: 4px 3px;
 }
 
-/* ============================================================
-   HOME MENU
-   ============================================================ */
-.home-widget {margin-left: 0px;}
-.home-widget:hover        { background-color: var(--crust); }
-.home-widget .icon        { color: var(--sapphire); }
-.home-menu                { background-color: var(--crust); }
-.home-menu .menu-item {
-    color: var(--text);
-    padding: 8px 48px 8px 16px;
-}
-.home-menu .menu-item:hover {
-    background-color: var(--crust);
-    color: var(--flamingo);
-}
-.home-menu .separator {
-    max-height: 1px;
-    background-color: rgba(128, 130, 158, 0.3);
+/* Standalone single-widget items share the same pill shape */
+.home-widget .widget-container,
+.komorebi-workspaces .widget-container,
+.open-meteo-widget .widget-container,
+.media-lite-widget .widget-container,
+.notification-widget .widget-container,
+.wallpapers-widget .widget-container,
+.power-menu-widget .widget-container {
+  background-color: var(--pill-bg);
+  border-radius: var(--radius-pill);
+  padding: 0 8px;
+  margin: 4px 3px;
 }
 
-/* ============================================================
-   CLOCK
-   ============================================================ */
-.clock-widget .label        { color: var(--text); }
-.clock-widget .icon.alarm   { color: var(--blue); padding-left: 4px; }
+.home-widget .widget-container:hover,
+.wallpapers-widget .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
 
-.clock-popup.alarm,
-.clock-popup.timer,
-.clock-popup.calendar {
-    min-width: 460px;
-    background-color: var(--crust);
+.home-widget .icon,
+.home-widget .label {
+  font-family: var(--font-icon);
+  font-size: 16px;
+  color: var(--sapphire);
+  padding: 0 2px;
 }
-.clock-popup.calendar .calendar-table,
-.clock-popup.calendar .calendar-table::item {
-    background-color: transparent;
-    color: rgba(162, 177, 196, 0.85);
-    margin: 0;
-    padding: 0;
-    border: none;
-    outline: none;
-}
-.clock-popup.calendar .calendar-table::item:selected {
-    color: #000;
-    font-weight: bold;
-    background-color: var(--teal);
-    border-radius: 12px;
-}
-.clock-popup.calendar .day-label { margin-top: 20px; }
-.clock-popup.calendar .day-label,
-.clock-popup.calendar .month-label,
-.clock-popup.calendar .year-label,
-.clock-popup.calendar .date-label {
-    font-size: 16px;
-    font-weight: 700;
-    min-width: 180px;
-    max-width: 180px;
-}
-.clock-popup.calendar .month-label,
-.clock-popup.calendar .year-label { font-weight: normal; }
-.clock-popup.calendar .date-label {
-    font-size: 88px;
-    font-weight: 900;
-    margin-top: -20px;
-}
-.clock-popup.timer .clock-popup-container,
-.clock-popup.alarm .clock-popup-container,
-.clock-popup.timer .clock-popup-footer,
-.clock-popup.alarm .clock-popup-footer {
-    padding: 16px;
-    background-color: var(--crust);
-}
-.clock-popup .clock-label-timer { font-size: 13px; }
-.clock-popup .clock-input-time {
-    font-size: 48px;
-    background-color: transparent;
-    border: none;
-}
-.clock-popup .clock-input-time.colon { padding-bottom: 8px; }
-.clock-popup .button {
-    border-radius: 4px;
-    font-size: 13px;
-    min-height: 28px;
-    min-width: 64px;
-    margin: 4px 0;
-    background-color: var(--surface1);
-}
-.clock-popup .button.save,
-.clock-popup .button.start,
-.clock-popup .button.delete,
-.clock-popup .button.cancel { min-width: 120px; }
-.clock-popup .button.save,
-.clock-popup .button.start,
-.clock-popup .button.is-alarm-enabled {
-    background-color: var(--blue);
-    color: var(--crust);
-}
-.clock-popup .button.save          { margin-right: 8px; }
-.clock-popup .button.start         { margin-right: 8px; }
-.clock-popup .button.save:hover,
-.clock-popup .button.start:hover,
-.clock-popup .button.is-alarm-enabled:hover { background-color: var(--sky); }
-.clock-popup .button.is-alarm-disabled      { background-color: var(--yasb-white-alpha-20); }
-.clock-popup .button.day,
-.clock-popup .button.quick-option   { background-color: var(--yasb-white-alpha-10); }
-.clock-popup .button.day {
-    max-height: 20px;
-    min-height: 20px;
-}
-.clock-popup .button.day:checked,
-.clock-popup .button.quick-option:checked {
-    background-color: var(--blue);
-    color: var(--crust);
-}
-.clock-popup .button:hover    { background-color: var(--yasb-white-alpha-15); }
-.clock-popup .button:disabled {
-    background-color: rgba(100, 100, 100, 0.2);
-    color: rgba(150, 150, 150, 0.7);
-}
-.clock-popup .alarm-input-title {
-    font-size: 14px;
-    color: #d2d6e2;
-    background-color: var(--yasb-white-alpha-10);
-    border: 1px solid transparent;
-    border-radius: 4px;
-    padding: 4px 8px;
-    margin-top: 8px;
-    outline: none;
-    min-width: 300px;
-}
-.clock-popup .alarm-input-title:focus { border-color: var(--blue); }
 
-/* Active Alarm Window */
-.active-alarm-window {
-    background-color: var(--surface0);
-    min-width: 500px;
-    max-width: 500px;
-    padding: 32px;
+.wallpapers-widget .icon,
+.wallpapers-widget .label {
+  font-family: var(--font-icon);
+  font-size: 16px;
+  color: var(--pink);
+  padding: 0 2px;
 }
-.active-alarm-window .alarm-title-icon {
-    font-size: 88px;
-    color: #fff;
-    margin-bottom: 16px;
-}
-.active-alarm-window .alarm-title {
-    font-size: 24px;
-    color: #fff;
-    min-width: 500px;
-    max-width: 500px;
-}
-.active-alarm-window .alarm-info {
-    font-size: 16px;
-    color: #b2b6c0;
-    margin-bottom: 32px;
-}
-.active-alarm-window .button {
-    border-radius: 4px;
-    font-size: 13px;
-    min-height: 36px;
-    min-width: 100px;
-    margin: 0 4px;
-    background-color: var(--crust);
-}
-.active-alarm-window .button:hover { background-color: var(--yasb-white-alpha-10); }
 
-/* ============================================================
-   KOMOREBI WORKSPACES
-   ============================================================ */
+/* Power stands out: Catppuccin red */
+.power-menu-widget .icon,
+.power-menu-widget .label {
+  font-family: var(--font-icon);
+  font-size: 16px;
+  color: var(--red);
+  padding: 0 2px;
+}
 
-/* Ép .widget của riêng workspaces bỏ hết viền và padding mặc định */
+.power-menu-widget .widget-container:hover {
+  background-color: rgba(var(--red-rgb), 0.22);
+}
+
+/* ───────────────────────────── Left: Window manager pill ───────────────────────────── */
+
+.komorebi-control-widget .icon,
+.komorebi-control-widget .label {
+  font-family: var(--font-icon);
+  font-size: 16px;
+  color: var(--mauve);
+  padding: 0 2px;
+}
+
+.komorebi-active-layout .label {
+  font-family: var(--font-icon);
+  font-size: 16px;
+  color: var(--lavender);
+  padding: 0 2px;
+}
+
+.komorebi-control-widget .widget-container:hover,
+.komorebi-active-layout .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+/* Workspaces — standalone dot/slider pill */
 .komorebi-workspaces {
-    padding: 0px;
-    background-color: transparent;
-    border-radius: 0px; /* Hủy cái bo 4px của base class */
+  padding: 0;
+  background-color: transparent;
 }
 
 .komorebi-workspaces .widget-container {
-    background-color: var(--crust);
-    border-radius: 12px;
-    padding: 0 4px;
-    
-    /* Chống teo kích thước lúc reload (nguyên nhân gây đen viền) */
-    min-width: 60px; 
-    min-height: 20px;
-    
-    /* Ép Qt tạo layer render mới */
-    box-shadow: 0px 0px 1px 0px rgba(0, 0, 0, 0.05);
-    border: 1px solid transparent; 
+  padding: 0 6px;
+  min-width: 56px;
+  min-height: 20px;
 }
 
 .komorebi-workspaces .offline-status {
-    color: var(--surface2);
-    font-size: 12px;
-    padding: 0 0 0 4px;
-    font-weight: 600;
+  color: var(--fg-faint);
+  font-size: 11px;
+  padding: 0 4px;
 }
 
-/* TRẠNG THÁI TRỐNG (Empty) - Dạng chấm tròn */
+/* Empty workspace — subtle circle outline glyph */
 .komorebi-workspaces .ws-btn {
-    border: none;
-    background-color: transparent; /* Màu chìm cho workspace chưa dùng */
-    margin: 0 4px;
-    color: var(--subtext1); 
-    font-size: 11px; /* Ép ẩn text/icon nếu có */
-    
-    /* Cố định kích thước chấm tròn */
-    min-height: 10px;
-    max-height: 10px;
-    min-width: 10px;
-    max-width: 10px;
-    border-radius: 5px; /* Nửa chiều cao để bo tròn tuyệt đối */
-    
-    /* Hiệu ứng slider nới rộng (tuỳ thuộc vào độ hỗ trợ của engine Yasb hiện tại) */
-    transition: min-width 200ms ease, max-width 200ms ease, background-color 200ms ease;
+  border: none;
+  background-color: transparent;
+  margin: 0 3px;
+  color: var(--fg-faint);
+  font-family: var(--font-icon);
+  font-size: 11px;
+  min-height: 10px;
+  max-height: 10px;
+  min-width: 10px;
+  max-width: 10px;
+  border-radius: 5px;
+  padding: 0;
+  transition: min-width 200ms ease, max-width 200ms ease, background-color 200ms ease;
 }
 
 .komorebi-workspaces .ws-btn:hover {
-    background-color: var(--surface2);
+  background-color: rgba(var(--surface1-rgb), 0.8);
+  color: var(--fg-soft);
 }
 
-/* TRẠNG THÁI CÓ APP (Populated) - Vẫn là chấm tròn nhưng sáng màu hơn */
+/* Populated workspace — solid secondary dot */
 .komorebi-workspaces .ws-btn.populated {
-    color: transparent;
-    background-color: rgba(205, 214, 244, 0.7); /* Giữ lại mã màu cũ của bạn */
-    
-    /* Đảm bảo không bị layout Qt bóp méo */
-    min-width: 10px;
-    max-width: 10px;
+  color: transparent;
+  background-color: rgba(var(--subtext0-rgb), 0.75);
+  min-width: 10px;
+  max-width: 10px;
 }
 
-/* TRẠNG THÁI ACTIVE - Kéo dài thành viên thuốc */
+/* Active workspace — elongated Mauve slider pill */
 .komorebi-workspaces .ws-btn.active {
-    background-color: var(--text);
-    
-    /* Mở rộng chiều ngang để tạo hiệu ứng slider */
-    min-width: 36px;
-    max-width: 36px;
-    border-radius: 5px; /* Vẫn giữ 5px để hai đầu không bị méo */
+  background-color: var(--accent);
+  color: transparent;
+  min-width: 34px;
+  max-width: 34px;
+  border-radius: 5px;
 }
 
-/* ============================================================
-   KOMOREBI CONTROL
-   ============================================================ */
-.komorebi-control-widget:hover {
-    background-color: var(--crust);
-}
+/* ───────────────────────────── Left: Taskbar (Catelier pill chips) ───────────────────────────── */
 
-.komorebi-control-widget .label {
-    font-size: 16px;
-    color: var(--text);
-    font-weight: 600;
-}
-.komorebi-control-widget .icon {
-    font-size: 16px;
-    color: var(--subtext0);
-}
-.komorebi-control-widget .icon:hover {
-    color: var(--text);
-}
-.komorebi-control-menu {
-    background-color: rgba(17, 17, 27, 0.2);
-}
-.komorebi-control-menu .button {
-    color: rgba(102, 102, 102, 0.4);
-    padding: 8px 16px;
-    font-size: 32px;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.04);
-}
-.komorebi-control-menu .button.active {
-    color: rgb(228, 228, 228);
-    background-color: rgba(255, 255, 255, 0.04);
-}
-.komorebi-control-menu .button.start:hover {
-    background-color: rgba(166, 227, 161, 0.3);
-    color: var(--green);
-}
-.komorebi-control-menu .button.stop:hover {
-    background-color: rgba(241, 138, 168, 0.3);
-    color: var(--red);
-}
-.komorebi-control-menu .button.reload:hover {
-    background-color: rgba(116, 199, 236, 0.3);
-    color: var(--sapphire);
-}
-.komorebi-control-menu .button:disabled,
-.komorebi-control-menu .button.active:disabled {
-    background-color: rgba(255, 255, 255, 0.01);
-    color: rgba(255, 255, 255, 0.2);
-}
-.komorebi-control-menu .footer .text {
-    font-size: 12px;
-    color: var(--subtext0);
-}
-
-/* ============================================================
-   TASKBAR
-   ============================================================ */
 .taskbar-widget {
-    padding: 0px;
-    background-color: transparent;
-    border-radius: 0px; /* Hủy cái bo 4px của base class */
+  padding: 0;
+  background-color: transparent;
 }
+
+.taskbar-widget .widget-container {
+  padding: 0;
+  margin: 0 1px;
+  background-color: transparent;
+}
+
 .taskbar-widget .app-container {
-    margin: 0px 2px;
-    border-radius: 12px;
-    padding: 0 8px;
-        
-    /* Ép Qt tạo layer render mới */
-    box-shadow: 0px 0px 1px 0px rgba(0, 0, 0, 0.05);
-    border: 1px solid transparent; 
+  margin: 4px 2px;
+  border-radius: var(--radius-pill);
+  padding: 0 7px;
+  background-color: var(--pill-bg);
+  border: 1px solid transparent;
 }
-.taskbar-widget .app-container.foreground {
-    background-color: var(--base)
-}
-.taskbar-widget .app-container.flashing {
-    background-color: var(--red);
-}
+
 .taskbar-widget .app-container.running {
-    background-color: var(--crust);
+  background-color: var(--pill-bg);
 }
+
+.taskbar-widget .app-container.foreground {
+  background-color: rgba(var(--accent-rgb), 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+}
+
+.taskbar-widget .app-container.flashing {
+  background-color: rgba(var(--red-rgb), 0.22);
+  border: 1px solid rgba(var(--red-rgb), 0.45);
+}
+
 .taskbar-widget .app-container:hover {
-    background-color: var(--maroon);
+  background-color: rgba(var(--surface1-rgb), 0.6);
 }
+
 .taskbar-widget .app-container .app-icon {
-    font-size: 16px;
+  font-size: 16px;
 }
+
 .taskbar-widget .app-container .app-title {
-    padding-left: 4px;
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
+  padding-left: 5px;
 }
-/* Taskbar preview popup is very limited in styling options, do not use margins/paddings here */
+
 .taskbar-preview {
-    border-radius: 8px; 
-    background-color: #2b2c2d; 
+  border-radius: var(--radius-outer);
+  background-color: var(--popup);
 }
-.taskbar-preview.flashing { 
-    background-color: #7f434a;
+.taskbar-preview.flashing {
+  background-color: rgba(var(--red-rgb), 0.35);
 }
 .taskbar-preview .header {
-    padding-bottom: 12px;
-    padding-top: 4px;
+  padding-top: 4px;
+  padding-bottom: 10px;
 }
 .taskbar-preview .header .title {
-    color: #d6d6d6;
-    font-family: "Segoe UI";
-    font-weight: 600;
-    font-size: 13px;
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
 }
 .taskbar-preview .close-button {
-    color: #999;
-    font-size: 20px;
-    background-color: transparent;
-    border: none;
-    min-width: 20px;
-    border-radius: 4px;
-    min-height: 20px;
+  color: var(--fg-muted);
+  font-size: 18px;
+  background-color: transparent;
+  border: none;
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: var(--radius-item);
 }
 .taskbar-preview .close-button:hover {
-    color: rgb(255, 255, 255);
-    background-color: rgb(226, 0, 0);
+  color: var(--on-accent);
+  background-color: var(--red);
 }
 
-/* ============================================================
-   SYSTEM TRAY
-   ============================================================ */
-.systray             { 
-    padding: 0 2spx; 
-    border: 0px solid;
-    background-color: var(--crust);
- }
+/* ───────────────────────────── Center: Time & weather pill ───────────────────────────── */
+
+.time-pill .container {
+  padding: 0 8px;
+}
+
+.clock-widget .widget-container {
+  padding: 0 4px;
+}
+
+.clock-widget.time .label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.clock-widget.date .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-subtle);
+}
+
+.clock-widget .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.5);
+}
+
+.open-meteo-widget .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+.open-meteo-widget .icon {
+  font-family: var(--font-icon);
+  font-size: 15px;
+  color: var(--yellow);
+  padding: 0 4px 0 0;
+}
+
+.open-meteo-widget .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-soft);
+}
+
+/* ───────────────────────────── Center: Media standalone pill ───────────────────────────── */
+
+.media-lite-widget {
+  padding: 0;
+  margin: 0;
+}
+
+.media-lite-widget .widget-container {
+  padding: 0 7px;
+}
+
+.media-lite-widget .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+.media-lite-widget .text {
+  padding: 0 0 0 6px;
+}
+
+.media-lite-widget .title,
+.media-lite-widget .label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+}
+
+.media-lite-widget .artist {
+  font-size: 11px;
+  color: var(--fg-subtle);
+}
+
+/* ───────────────────────────── Right: Status pill (cpu + traffic) ───────────────────────────── */
+
+.status-pill .widget-container {
+  padding: 0 5px;
+}
+
+.status-pill .cpu-widget .icon {
+  font-size: 14px;
+  color: var(--teal);
+  padding: 0 4px 0 0;
+}
+
+.status-pill .cpu-widget .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-soft);
+  min-width: 32px;
+}
+
+.status-pill .cpu-widget .label.status-critical,
+.status-pill .cpu-widget .icon.status-critical {
+  color: var(--red);
+}
+
+.status-pill .traffic-widget .widget-container {
+  border-left: 1px solid rgba(var(--overlay0-rgb), 0.35);
+  border-radius: 0;
+  padding: 0 4px 0 8px;
+  margin: 3px 0 3px 4px;
+}
+
+.status-pill .traffic-widget .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.5);
+  border-radius: var(--radius-item);
+}
+
+.status-pill .traffic-widget .icon {
+  font-size: 14px;
+  color: var(--sky);
+  padding: 0 4px 0 0;
+}
+
+.status-pill .traffic-widget .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-soft);
+  min-width: 66px;
+}
+
+.status-pill .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.5);
+}
+
+/* ───────────────────────────── Right: Systray standalone pill ───────────────────────────── */
+
+.systray {
+  background-color: var(--pill-bg);
+  border-radius: var(--radius-pill);
+  border: none;
+  padding: 0 4px;
+  margin: 4px 3px;
+}
+
+.systray .widget-container {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.systray .unpinned-container,
+.systray .pinned-container {
+  background: transparent;
+}
+
 .systray .button {
-    border-radius: 12px;
-    padding: 4px;
-    background: transparent;
-    border: none;
-    outline: none;
+  border-radius: var(--radius-item);
+  min-height: 22px;
+  max-height: 22px;
+  padding: 0 4px;
+  margin: 0 1px;
+  background: transparent;
+  border: none;
+  outline: none;
 }
-.systray .button:hover              { background: var(--mantle); }
-.systray .button.drag-over          { background: var(--yasb-white-alpha-40); }
-.systray .pinned-container.drop-target { background: var(--yasb-white-alpha-10); }
-.systray .unpinned-visibility-btn:checked,
+
+.systray .button:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+.systray .button.drag-over {
+  background-color: rgba(var(--accent-rgb), 0.25);
+}
+
+.systray .widget-container:hover {
+  background-color: transparent;
+}
+
 .systray .unpinned-visibility-btn {
-    border-radius: 12px;
-    width: 6px;
-    border: 0px solid;
-    outline: none;
-    padding: 6px;
+  font-family: var(--font-icon);
+  font-size: 11px;
+  color: var(--fg-faint);
+  border-radius: var(--radius-item);
+  padding: 0 4px;
+  border: none;
+  outline: none;
 }
+
 .systray .unpinned-visibility-btn:hover,
 .systray .unpinned-visibility-btn:checked:hover {
-    background: var(--mantle);
+  background-color: rgba(var(--surface1-rgb), 0.6);
+  color: var(--fg);
 }
-.systray .unpinned-visibility-btn:checked { background: transparent; }
+
+/* ───────────────────────────── Right: Controls pill ───────────────────────────── */
+
+.controls-pill .widget-container {
+  padding: 0 5px;
+}
+
+.controls-pill .icon,
+.controls-pill .label {
+  font-family: var(--font-icon);
+  font-size: 16px;
+  color: var(--fg-secondary);
+  padding: 0 2px;
+}
+
+.controls-pill .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.5);
+}
+
+.controls-pill .volume-widget .icon {
+  font-size: 18px;
+  color: var(--blue);
+}
+
+.controls-pill .bluetooth-widget .icon,
+.controls-pill .bluetooth-widget .label {
+  color: var(--lavender);
+}
+
+.controls-pill .wifi-widget .icon,
+.controls-pill .wifi-widget .label {
+  color: var(--yellow);
+}
+
+/* Battery inside controls pill — numeric mono text, color reflects level/state */
+.controls-pill .battery-widget .widget-container {
+  padding: 0 5px;
+}
+
+.controls-pill .battery-widget .icon {
+  font-size: 14px;
+  color: var(--green);
+  padding: 0 4px 0 0;
+}
+
+.controls-pill .battery-widget .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg-soft);
+  padding: 0;
+}
+
+.battery-widget .icon.status-full,
+.battery-widget .icon.status-high {
+  color: var(--green);
+}
+
+.battery-widget .icon.status-medium {
+  color: var(--yellow);
+}
+
+.battery-widget .icon.status-critical,
+.battery-widget .label.status-critical {
+  color: var(--red);
+}
+
+.battery-widget .icon.status-low,
+.battery-widget .label.status-low {
+  color: var(--peach);
+}
+
+.battery-widget .icon.status-charging,
+.battery-widget .label.status-charging {
+  color: var(--sapphire);
+}
+
+/* ───────────────────────────── Right: Notifications standalone pill ───────────────────────────── */
+
+.notification-widget .widget-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+.notification-widget .icon {
+  font-family: var(--font-icon);
+  font-size: 14px;
+  color: var(--peach);
+  padding: 0 4px 0 0;
+}
+
+.notification-widget .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--peach);
+}
+
+/* ───────────────────────────── Popups, menus, tooltips ───────────────────────────── */
+
+.tooltip {
+  background-color: rgba(var(--popup-rgb), 0.94);
+  border: 1px solid var(--surface0);
+  border-radius: var(--radius-outer);
+  color: var(--fg-soft);
+  padding: 8px 12px;
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.home-menu,
+.cpu-popup,
+.traffic-menu,
+.clock-popup,
+.open-meteo-card,
+.komorebi-control-menu,
+.komorebi-layout-menu,
+.media-lite-menu,
+.bluetooth-menu,
+.wifi-menu,
+.audio-menu,
+.notification-menu,
 .systray-popup {
-    background-color: var(--crust);
-    padding: 4px;
-}
-.systray-popup .button {
-    padding: 10px;
-    margin: 0;
-    border: 0;
-    border-radius: 6px;
-}
-.systray-popup .button:hover          { background-color: var(--crust); }
-.systray-popup .button.drag-over      { background-color: var(--yasb-white-alpha-20); }
-
-/* ============================================================
-   OPEN METEO WIDGET
-   ============================================================ */
-.open-meteo-widget:hover {
-    background-color: var(--crust);
-}
-.open-meteo-widget .icon  { color: #f6e3b4; padding-right: 4px; }
-.open-meteo-widget .label { color: var(--text); }
-
-.open-meteo-card {
-    background-color: var(--crust);
-    min-width: 500px;
-}
-.open-meteo-card-today .label {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--subtext1);
-}
-.open-meteo-card-today .label.location {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--subtext0);
-}
-.open-meteo-card-today .label.sunrisesunset {
-    font-size: 18px;
-    color: var(--yellow);
-}
-.open-meteo-card-today .label.sunrisesunset-icon {
-    font-size: 16px;
-    color: var(--yellow);
-}
-.open-meteo-card-day {
-    border: 1px solid var(--yasb-white-alpha-10);
-    border-radius: 8px;
-    background-color: transparent;
-    padding: 4px;
-    min-width: 70px;
-}
-.open-meteo-card-day .day-name { 
-    color: var(--text); 
-    font-size: 12px; 
-}
-.open-meteo-card-day .day-temp-max { 
-    font-weight: 700; 
-    font-size: 16px; 
-    color: var(--text);
-}
-.open-meteo-card-day .day-temp-min { 
-    font-weight: 400; 
-    font-size: 13px; 
-    color: var(--text); 
-}
-.open-meteo-card-day.active,
-.open-meteo-card-day:hover { 
-    background-color: var(--mantle); 
-    border: 1px solid var(--crust); 
-}
-.open-meteo-card-day.active { 
-    background-color: var(--crust); 
-}
-.open-meteo-card .hourly-container {
-    border: none;
-    background-color: transparent;
-    min-height: 120px;
-}
-.open-meteo-card .hourly-data            { font-size: 11px; font-weight: 700; }
-.open-meteo-card .hourly-data.temperature { background-color: #c9be48; }
-.open-meteo-card .hourly-data.rain        { background-color: #4a90e2; }
-.open-meteo-card .hourly-data.snow        { background-color: #a0c4ff; }
-.open-meteo-card .hourly-data .hourly-rain-animation {
-    color: rgba(150, 200, 25, 1);
-    background-color: transparent;
-}
-.open-meteo-card .hourly-data .hourly-snow-animation {
-    color: rgba(255, 255, 255, 0.5);
-    background-color: transparent;
-}
-.open-meteo-card .hourly-data-buttons { margin-top: 11px; margin-left: 11px; }
-.open-meteo-card .hourly-data-button {
-    border-radius: 4px;
-    min-height: 24px;
-    min-width: 24px;
-    max-width: 24px;
-    max-height: 24px;
-    font-size: 14px;
-    color: var(--yasb-white-alpha-30);
-    border: 1px solid transparent;
-}
-.open-meteo-card .hourly-data-button.active {
-    color: #fff;
-    background-color: var(--yasb-white-alpha-10);
-    border-color: var(--yasb-white-alpha-10);
-}
-.open-meteo-card .search-head        { font-size: 18px; color: var(--yasb-fg); }
-.open-meteo-card .search-description { font-size: 14px; font-weight: 400; color: var(--yasb-white-alpha-70); padding-bottom: 8px; }
-.open-meteo-card .no-data-icon       { font-size: 88px; }
-.open-meteo-card .no-data-text       { font-size: 16px; font-weight: 400; }
-.open-meteo-card .search-input {
-    padding: 8px 12px;
-    border: 1px solid #5e6070;
-    border-radius: 6px;
-    background-color: rgba(17, 17, 27, 0.1);
-    color: #cdd6f4;
-    font-size: 14px;
-}
-.open-meteo-card .search-input:focus {
-    border-color: #89b4fa;
-    background-color: rgba(17, 17, 27, 0.2);
-}
-.open-meteo-card .search-results {
-    border: 1px solid transparent;
-    border-radius: 6px;
-    background-color: transparent;
-    color: #cbced8;
-    font-size: 13px;
-}
-.open-meteo-card .search-results::item       { padding: 6px; }
-.open-meteo-card .search-results::item:hover { background-color: var(--crust); }
-
-/* ============================================================
-   MEDIA WIDGET
-   ============================================================ */
-.media-widget {
-    padding: 0 6px 0 6px;
-    border-radius: 12px;
-    background-color: transparent;
-}
-.media-widget .label {
-    color: var(--text);
-    padding: 2px 6px;
-    border-radius: 12px;
-    font-family: "JetBrainsMono NFP";
-    font-size: 12px;
-}
-.media-widget .label:hover {
-    background-color: var(--crust);    
-}
-.media-widget .btn {
-    color: rgba(255, 255, 255, 0.6);
-    padding: 0 6px;
-    border-radius: 12px;
-    margin: 0;
-    font-family: "Segoe Fluent Icons";
-}
-.media-widget .btn:hover {
-    color: wheat;
-    background-color: var(--crust);    
-}
-.media-widget .btn.play {
-    font-size: 16px;
-}
-.media-widget .btn.prev,
-.media-widget .btn.next {
-    font-size: 12px;
-}
-.media-menu {
-    min-width: 450px;
-    background-color: rgba(17, 17, 27, 0.5);
-}
-.media-menu .title,
-.media-menu .source {
-    font-size: 17px;
-    font-weight: 800;
-    margin-left: 15px;
-    font-family: "Segoe UI", "JetBrainsMono NFP";
-}
-.media-menu .title {
-    padding-right: 10px;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.media-menu .artist {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.54);
-    margin-top: 0px;
-    margin-left: 16px;
-    font-family: "Segoe UI", "JetBrainsMono NFP";
-}
-.media-menu .source {
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.54);
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.08);
-    padding: 4px 8px;
-    font-weight: 400;
-    font-family: "Segoe UI", "JetBrainsMono NFP";
-    margin-top: 10px;
-}
-.media-menu .btn {
-    font-family: "Segoe Fluent Icons";
-    font-size: 16px;
-    font-weight: 400;
-    margin: 0px 2px 0px 2px;
-    min-width: 40px;
-    max-width: 40px;
-    min-height: 40px;
-    max-height: 40px;
-    border-radius: 20px;
-}
-.media-menu .btn.prev {
-    margin-left: 10px;
-}
-.media-menu .btn:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.08);
-}
-.media-menu .btn.play {
-    background-color: rgba(255, 255, 255, 0.08);
-    font-size: 20px;
-}
-.media-menu .btn.play:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-}
-.media-menu .btn.disabled:hover,
-.media-menu .btn.disabled {
-    color: rgba(186, 187, 202, 0.3);
-    background-color: transparent;
-}
-.media-menu .playback-time {
-    font-size: 13px;
-    font-family: "Segoe UI";
-    color: var(--subtext0);
-    margin-top: 6px;
-    min-width: 100px;
-}
-.media-menu .progress-slider {
-    height: 20px;
-    margin: 0 4px 1px 4px;
-    border-radius: 3px;
-}
-.media-menu .progress-slider::groove {
-    background: rgba(255, 255, 255, 0.1);
-    height: 2px;
-    border-radius: 3px;
-}
-.media-menu .progress-slider::groove:hover {
-    background: rgba(255, 255, 255, 0.2);
-    height: 6px;
-    border-radius: 3px;
-}
-.media-menu .progress-slider::sub-page {
-    background: var(--text);
-    border-radius: 3px;
-    height: 4px;
-}
-.media-menu .source.youtube {
-    background-color: var(--red);
-    color: #ffffff;
-    font-size: 12px;
-}
-.media-menu .source.zen {
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 700;
-}
-.media-menu .app-volume-container {
-    background-color: rgba(255, 255, 255, 0.08);
-    padding: 8px 6px;
-    border-radius: 16px;
-    margin-left: 10px;
-}
-.media-menu .app-volume-container .volume-slider::groove {
-    background: rgba(255, 255, 255, 0.08);
-    width: 4px;
-    border-radius: 2px;
-}
-.media-menu .app-volume-container .volume-slider::add-page {
-    background: #61ad7e;
-    border-radius: 2px;
-}
-.media-menu .app-volume-container .volume-slider::groove:hover {
-    background: rgba(255, 255, 255, 0.08);
-    width: 6px;
-    border-radius: 3px;
-}
-.media-menu .app-volume-container .volume-slider::sub-page {
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 3px;
-}
-.media-menu .app-volume-container .mute-button,
-.media-menu .app-volume-container .unmute-button {
-    font-size: 16px;
-    color: #ffffff;
-    font-family: "Segoe Fluent Icons";
-    margin-top: 4px;
-}
-.media-menu .app-volume-container .unmute-button {
-    color: rgba(255, 255, 255, 0.54);
-}
-/* ============================================================
-   VOLUME WIDGET
-   ============================================================ */
-.volume-widget {
-    background-color: var(--crust);
-    padding: 0 6px;
-    border-radius: 12px;
-}
-.volume-widget .icon   { color: var(--blue); }
-.volume-widget .label  { 
-    color: var(--text); 
-    font-size: 14px; 
-    margin: 0 2px 0 0;
-}
-/* Menu popup*/
-.audio-menu {
-    background-color: var(--crust); 
-    min-width: 300px;
+  background-color: rgba(var(--popup-rgb), 0.92);
+  border-radius: var(--radius-outer);
+  color: var(--fg);
 }
 
-/* System volume */
-.audio-menu .system-volume-container .volume-slider { border: none; }
-.audio-menu .audio-container .device {
-    background-color: transparent;
-    border: none;
-    padding: 6px 8px 6px 4px;
-    margin: 2px 0;
-    font-size: 12px;
-    border-radius: 4px;
-}
-.audio-menu .audio-container .device.selected { 
-    background-color: var(--mantle);
-    color: var(--yellow);
-}
-.audio-menu .audio-container .device:hover    { background-color: var(--crust); }
-.audio-menu .toggle-apps {
-    background-color: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
-    min-height: 24px;
-    min-width: 24px;
-    border-radius: 4px;
-}
-.audio-menu .toggle-apps.expanded { background-color: var(--yasb-white-alpha-10); }
-.audio-menu .toggle-apps:hover    { background-color: var(--yasb-white-alpha-15); }
-.audio-menu .apps-container {
-    padding: 8px;
-    margin-top: 8px;
-    border-radius: 8px;
-    background-color: var(--crust);
-}
-.audio-menu .apps-container .app-volume .app-icon-container {
-    min-width: 30px;
-    min-height: 30px;
-    max-width: 30px;
-    max-height: 30px;
-    border-radius: 6px;
-    margin-right: 8px;
-}
-
-/* ============================================================
-   WIFI WIDGET
-   ============================================================ */
-.wifi-widget:hover   { background-color: var(--crust); }
-.wifi-widget .icon    { color: var(--yellow); }
-.wifi-widget .label   { color: var(--text); font-size: 14px; margin: 0 2px 0 0; }
-
-/* WiFi Menu */
-.wifi-menu {
-    background-color: var(--crust);
-    min-height: 375px;
-    max-height: 350px;
-    min-width: 375px;
-}
-.wifi-menu .progress-bar   { max-height: 2px; color: #4cc2ff; }
+/* Shared header / footer bands */
+.bluetooth-menu .header,
 .wifi-menu .header,
-.wifi-menu .error-message {
-    font-size: 14px;
-    margin-bottom: 2px;
-    padding: 12px;
-    color: white;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.cpu-popup .header,
+.traffic-menu .header,
+.notification-menu .header {
+  background-color: rgba(var(--crust-rgb), 0.35);
+  border: none;
+  border-bottom: 1px solid rgba(var(--surface0-rgb), 0.9);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
 }
-.wifi-menu .header         { background-color: rgba(17, 17, 27, 0.6); }
-.wifi-menu .error-message  { font-family: 'Segoe UI'; background-color: red; }
-.wifi-menu .wifi-list      { background-color: rgba(17, 17, 27, 0.233); margin-right: 3px; }
-.wifi-menu .wifi-item      { min-height: 35px; padding: 2px 12px; margin: 2px 4px; }
+
+.bluetooth-menu .footer,
+.wifi-menu .footer,
+.notification-menu .footer {
+  background-color: rgba(var(--crust-rgb), 0.35);
+  border: none;
+  border-top: 1px solid rgba(var(--surface0-rgb), 0.9);
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--fg-subtle);
+}
+
+/* Shared small buttons inside popups */
+.bluetooth-menu .footer .settings-button,
+.wifi-menu .footer .settings-button,
+.traffic-menu .header .reset-button {
+  background-color: rgba(var(--surface0-rgb), 0.7);
+  border: 1px solid rgba(var(--surface1-rgb), 0.6);
+  border-radius: var(--radius-item);
+  color: var(--fg-soft);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+}
+
+.bluetooth-menu .footer .settings-button:hover,
+.wifi-menu .footer .settings-button:hover,
+.traffic-menu .header .reset-button:hover {
+  background-color: rgba(var(--surface1-rgb), 0.8);
+  color: var(--fg);
+}
+
+.bluetooth-menu .footer .scan-icon,
+.wifi-menu .footer .refresh-icon,
+.cpu-popup .header .pin-btn {
+  font-family: "Segoe Fluent Icons";
+  font-size: 13px;
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-item);
+  color: var(--fg-muted);
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+}
+
+.bluetooth-menu .footer .scan-icon:hover,
+.wifi-menu .footer .refresh-icon:hover,
+.cpu-popup .header .pin-btn:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+  color: var(--fg);
+}
+
+.cpu-popup .header .pin-btn.pinned {
+  color: var(--accent);
+}
+
+/* Right-click / dropdown context menu */
+.context-menu,
+.context-menu .menu-checkbox {
+  background-color: rgba(var(--popup-rgb), 0.96);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: 12px;
+}
+
+.context-menu {
+  border: 1px solid var(--surface0);
+  border-radius: var(--radius-outer);
+  padding: 6px;
+}
+
+.context-menu::right-arrow {
+  width: 8px;
+  height: 8px;
+  padding-right: 16px;
+}
+
+.context-menu::item,
+.context-menu .menu-checkbox {
+  color: var(--fg);
+  padding: 8px 14px;
+  margin: 1px 0;
+  border-radius: var(--radius-item);
+  background-color: transparent;
+  min-width: 120px;
+}
+
+.context-menu::item:selected,
+.context-menu .menu-checkbox:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+.context-menu::separator {
+  height: 1px;
+  background-color: var(--surface0);
+  margin: 4px 8px;
+}
+
+.context-menu::item:disabled {
+  color: var(--fg-faint);
+}
+
+.context-menu::indicator:checked,
+.context-menu .menu-checkbox .checkbox::indicator:checked {
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent);
+  border-radius: 2px;
+}
+
+.context-menu .menu-checkbox .checkbox::indicator:unchecked {
+  width: 10px;
+  height: 10px;
+  background-color: var(--surface1);
+  border-radius: 2px;
+}
+
+/* ── Home menu ── */
+.home-menu {
+  padding: 8px;
+  min-width: 200px;
+}
+
+.home-menu .menu-item {
+  color: var(--fg);
+  padding: 8px 24px 8px 12px;
+  margin: 1px 0;
+  border-radius: var(--radius-item);
+  font-weight: 500;
+}
+
+.home-menu .menu-item:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+  color: var(--fg);
+}
+
+.home-menu .separator {
+  max-height: 1px;
+  background-color: var(--surface0);
+  margin: 6px 8px;
+}
+
+/* ── CPU stat popup ── */
+.cpu-popup {
+  min-width: 400px;
+}
+
+.cpu-popup .header .text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.cpu-popup .graph-container {
+  background: transparent;
+  min-height: 72px;
+  padding: 0 16px 4px 16px;
+}
+
+.cpu-popup .graph-title {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  padding: 16px 16px 8px 16px;
+}
+
+.cpu-popup .cpu-graph {
+  color: var(--teal);
+}
+
+.cpu-popup .cpu-graph-grid {
+  color: rgba(var(--text-rgb), 0.05);
+}
+
+.cpu-popup .stats {
+  background: transparent;
+  padding: 8px 12px 16px 12px;
+}
+
+.cpu-popup .stats .stat-item {
+  background-color: rgba(var(--surface0-rgb), 0.45);
+  border: 1px solid rgba(var(--surface0-rgb), 0.8);
+  border-radius: var(--radius-pill);
+  padding: 10px 12px;
+  margin: 4px;
+}
+
+.cpu-popup .stats .stat-label {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  padding: 0 0 4px 0;
+}
+
+.cpu-popup .stats .stat-value {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  padding: 0;
+}
+
+/* ── Traffic menu ── */
+.traffic-menu {
+  min-width: 320px;
+}
+
+.traffic-menu .header .title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  padding: 14px 16px;
+}
+
+.traffic-menu .header .reset-button {
+  margin: 10px 12px 10px 0;
+}
+
+.traffic-menu .interface-info {
+  font-size: 12px;
+  color: var(--fg);
+  padding: 4px 16px 0 16px;
+}
+
+.traffic-menu .download-speed,
+.traffic-menu .upload-speed {
+  background-color: transparent;
+  padding: 4px 12px;
+  margin: 16px 16px 8px 16px;
+}
+
+.traffic-menu .speed-separator {
+  max-width: 1px;
+  background-color: rgba(var(--surface1-rgb), 0.6);
+  margin: 24px 0 12px 0;
+}
+
+.traffic-menu .upload-speed-value,
+.traffic-menu .download-speed-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.traffic-menu .upload-speed-unit,
+.traffic-menu .download-speed-unit {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  padding: 4px 0 0 4px;
+}
+
+.traffic-menu .upload-speed-placeholder,
+.traffic-menu .download-speed-placeholder {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  padding: 0 0 4px 0;
+}
+
+.traffic-menu .section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  margin-bottom: 6px;
+}
+
+.traffic-menu .session-section,
+.traffic-menu .today-section,
+.traffic-menu .alltime-section {
+  background-color: rgba(var(--surface0-rgb), 0.35);
+  border: none;
+  border-radius: var(--radius-pill);
+  margin: 0 16px 10px 16px;
+  padding: 10px 12px;
+}
+
+.traffic-menu .alltime-section {
+  margin-bottom: 16px;
+}
+
+.traffic-menu .data-text {
+  color: var(--fg-subtle);
+  font-size: 12px;
+  padding: 3px 0;
+}
+
+.traffic-menu .data-value {
+  font-family: var(--font-mono);
+  color: var(--fg);
+  font-size: 12px;
+  padding: 3px 0;
+}
+
+.traffic-menu .internet-info {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  padding: 2px 16px 16px 16px;
+}
+
+/* ── Calendar & Clock popups ── */
+.clock-popup.alarm,
+.clock-popup.timer,
+.clock-popup.calendar {
+  min-width: 440px;
+  padding: 16px 20px 20px 20px;
+}
+
+.clock-popup.calendar .calendar-table,
+.clock-popup.calendar .calendar-table::item {
+  background-color: transparent;
+  color: var(--fg-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: none;
+  outline: none;
+  margin: 0;
+}
+
+.clock-popup.calendar .calendar-table::item:selected {
+  color: var(--on-accent);
+  background-color: var(--accent);
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.clock-popup.calendar .day-label,
+.clock-popup.calendar .month-label,
+.clock-popup.calendar .year-label {
+  font-size: 14px;
+  color: var(--fg-secondary);
+}
+
+.clock-popup.calendar .day-label {
+  margin-top: 12px;
+}
+
+.clock-popup.calendar .date-label {
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--fg);
+  margin-top: -12px;
+}
+
+.clock-popup.calendar .week-label {
+  font-size: 11px;
+  color: var(--fg-faint);
+}
+
+.clock-popup.calendar .extended-container {
+  border-left: 1px solid rgba(var(--surface1-rgb), 0.6);
+  background-color: transparent;
+  padding-left: 16px;
+  margin-left: 8px;
+}
+
+.clock-popup .button {
+  border-radius: var(--radius-item);
+  font-size: 12px;
+  min-height: 28px;
+  min-width: 64px;
+  margin: 4px 0;
+  background-color: rgba(var(--surface0-rgb), 0.7);
+  border: none;
+  color: var(--fg);
+}
+
+.clock-popup .button:hover {
+  background-color: rgba(var(--surface1-rgb), 0.8);
+}
+
+.clock-popup .button.save,
+.clock-popup .button.start,
+.clock-popup .button.is-alarm-enabled,
+.clock-popup .button.day:checked,
+.clock-popup .button.quick-option:checked {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.clock-popup .alarm-input-title {
+  font-size: 13px;
+  color: var(--fg);
+  background-color: rgba(var(--crust-rgb), 0.6);
+  border: 1px solid var(--surface1);
+  border-radius: var(--radius-item);
+  padding: 6px 8px;
+  margin-top: 8px;
+}
+
+.clock-popup .alarm-input-title:focus {
+  border-color: var(--accent);
+}
+
+.active-alarm-window {
+  background-color: var(--popup);
+  min-width: 480px;
+  padding: 28px;
+}
+.active-alarm-window .alarm-title-icon {
+  font-size: 72px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.active-alarm-window .alarm-title {
+  font-size: 22px;
+  color: var(--fg);
+}
+.active-alarm-window .alarm-info {
+  font-size: 14px;
+  color: var(--fg-secondary);
+  margin-bottom: 24px;
+}
+.active-alarm-window .button {
+  border-radius: var(--radius-item);
+  font-size: 13px;
+  min-height: 34px;
+  min-width: 100px;
+  margin: 0 4px;
+  background-color: var(--surface0);
+}
+.active-alarm-window .button:hover {
+  background-color: var(--surface1);
+}
+
+/* ── Open Meteo weather card ── */
+.open-meteo-card {
+  min-width: 500px;
+  padding: 12px;
+}
+
+.open-meteo-card-today .label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-soft);
+}
+
+.open-meteo-card-today .label.location {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.open-meteo-card-today .label.sunrisesunset,
+.open-meteo-card-today .label.sunrisesunset-icon {
+  font-size: 14px;
+  color: var(--yellow);
+}
+
+.open-meteo-card-day {
+  border: 1px solid rgba(var(--surface1-rgb), 0.45);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  padding: 6px;
+  min-width: 70px;
+}
+
+.open-meteo-card-day .day-name {
+  color: var(--fg-secondary);
+  font-size: 12px;
+}
+
+.open-meteo-card-day .day-temp-max {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--fg);
+}
+
+.open-meteo-card-day .day-temp-min {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--fg-subtle);
+}
+
+.open-meteo-card-day:hover {
+  background-color: rgba(var(--surface1-rgb), 0.45);
+  border: 1px solid rgba(var(--surface1-rgb), 0.8);
+}
+
+.open-meteo-card-day.active {
+  background-color: rgba(var(--accent-rgb), 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+}
+
+.open-meteo-card .hourly-container {
+  border: none;
+  background-color: transparent;
+  min-height: 120px;
+}
+
+.open-meteo-card .hourly-data {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.open-meteo-card .hourly-data.temperature {
+  background-color: var(--accent);
+}
+
+.open-meteo-card .hourly-data.rain {
+  background-color: var(--blue);
+}
+
+.open-meteo-card .hourly-data.snow {
+  background-color: var(--lavender);
+}
+
+.open-meteo-card .hourly-data .hourly-rain-animation {
+  color: var(--blue);
+  background-color: transparent;
+}
+
+.open-meteo-card .hourly-data .hourly-snow-animation {
+  color: rgba(var(--text-rgb), 0.5);
+  background-color: transparent;
+}
+
+.open-meteo-card .hourly-data-buttons {
+  margin-top: 10px;
+  margin-left: 10px;
+}
+
+.open-meteo-card .hourly-data-button {
+  border-radius: var(--radius-item);
+  min-height: 24px;
+  min-width: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  font-size: 14px;
+  color: var(--fg-faint);
+  border: 1px solid transparent;
+  background-color: transparent;
+}
+
+.open-meteo-card .hourly-data-button.active {
+  color: var(--accent);
+  background-color: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+.open-meteo-card .search-head {
+  font-size: 16px;
+  color: var(--fg);
+}
+
+.open-meteo-card .search-description {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--fg-subtle);
+  padding-bottom: 8px;
+}
+
+.open-meteo-card .no-data-icon {
+  font-size: 72px;
+  color: var(--fg-faint);
+}
+
+.open-meteo-card .no-data-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--fg-secondary);
+}
+
+.open-meteo-card .search-input {
+  padding: 8px 12px;
+  border: 1px solid var(--surface1);
+  border-radius: var(--radius-pill);
+  background-color: rgba(var(--crust-rgb), 0.6);
+  color: var(--fg);
+  font-size: 13px;
+}
+
+.open-meteo-card .search-input:focus {
+  border-color: var(--accent);
+}
+
+.open-meteo-card .search-results {
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--fg-soft);
+  font-size: 12px;
+}
+
+.open-meteo-card .search-results::item {
+  padding: 6px;
+}
+
+.open-meteo-card .search-results::item:hover {
+  background-color: rgba(var(--surface1-rgb), 0.5);
+}
+
+/* ── Komorebi menus ── */
+.komorebi-control-menu {
+  padding: 16px;
+  min-width: 240px;
+}
+
+.komorebi-control-menu .button {
+  background-color: rgba(var(--surface0-rgb), 0.6);
+  color: var(--fg-secondary);
+  font-family: var(--font-icon);
+  font-size: 18px;
+  padding: 12px 18px;
+  margin: 0 4px;
+  border: none;
+  border-radius: var(--radius-pill);
+}
+
+.komorebi-control-menu .button:hover {
+  background-color: rgba(var(--surface1-rgb), 0.8);
+  color: var(--fg);
+}
+
+.komorebi-control-menu .button.active {
+  background-color: rgba(var(--accent-rgb), 0.2);
+  color: var(--accent);
+}
+
+.komorebi-control-menu .button:disabled,
+.komorebi-control-menu .button.active:disabled {
+  color: var(--fg-faint);
+  background-color: rgba(var(--surface0-rgb), 0.3);
+}
+
+.komorebi-control-menu .footer {
+  padding-top: 14px;
+}
+
+.komorebi-control-menu .footer .text {
+  font-size: 11px;
+  color: var(--fg-subtle);
+}
+
+.komorebi-layout-menu {
+  padding: 8px;
+  min-width: 220px;
+}
+
+.komorebi-layout-menu .menu-item {
+  padding: 9px 12px;
+  margin: 1px 0;
+  border-radius: var(--radius-item);
+}
+
+.komorebi-layout-menu .menu-item:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+.komorebi-layout-menu .menu-item-icon {
+  font-family: var(--font-icon);
+  font-size: 15px;
+  color: var(--fg-secondary);
+  padding: 0 12px 0 2px;
+}
+
+.komorebi-layout-menu .menu-item-text {
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.komorebi-layout-menu .separator {
+  max-height: 1px;
+  background-color: var(--surface0);
+  margin: 6px 8px;
+}
+
+/* ── Media Lite popup ── */
+.media-lite-menu {
+  min-width: 300px;
+  max-width: 300px;
+}
+
+.media-lite-menu .header {
+  padding: 20px 20px 0 20px;
+}
+
+.media-lite-menu .controls {
+  padding: 20px 20px 24px 20px;
+}
+
+.media-lite-menu .title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.media-lite-menu .artist {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+.media-lite-menu .btn {
+  font-family: "Segoe Fluent Icons";
+  font-size: 14px;
+  color: var(--fg-soft);
+  margin: 4px;
+  min-width: 40px;
+  max-width: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  border-radius: 20px;
+  border: none;
+  background-color: transparent;
+}
+
+.media-lite-menu .btn:hover {
+  background-color: rgba(var(--text-rgb), 0.1);
+  color: var(--fg);
+}
+
+.media-lite-menu .btn.play {
+  background-color: var(--fg);
+  color: var(--crust);
+  font-size: 18px;
+}
+
+.media-lite-menu .btn.shuffle.active,
+.media-lite-menu .btn.repeat.active {
+  color: var(--accent);
+}
+
+.media-lite-menu .btn.disabled,
+.media-lite-menu .btn.disabled:hover {
+  color: var(--fg-faint);
+  background-color: transparent;
+}
+
+.media-lite-menu .playback-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-subtle);
+}
+
+.media-lite-menu .progress-slider {
+  height: 10px;
+  margin: 4px 0;
+}
+
+.media-lite-menu .progress-slider::groove {
+  background: rgba(var(--text-rgb), 0.12);
+  height: 3px;
+  border-radius: 2px;
+}
+
+.media-lite-menu .progress-slider::sub-page {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.media-lite-menu .source {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+.media-lite-menu .volume-button {
+  font-family: "Segoe Fluent Icons";
+  font-size: 16px;
+  color: var(--fg-soft);
+  background-color: transparent;
+  border: none;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.media-lite-menu .volume-slider-popup {
+  background-color: var(--popup);
+  border: 1px solid var(--surface0);
+  border-radius: var(--radius-outer);
+  padding: 14px 10px;
+}
+
+/* ── Bluetooth & Wi-Fi menus ── */
+.bluetooth-menu {
+  min-width: 360px;
+  min-height: 420px;
+}
+
+.wifi-menu {
+  min-width: 360px;
+  min-height: 240px;
+}
+
+.bluetooth-menu .header .title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.bluetooth-menu .header .power-button {
+  background-color: rgba(var(--surface1-rgb), 0.7);
+  border: none;
+  border-radius: var(--radius-item);
+  color: var(--fg-soft);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 16px;
+  margin-left: 12px;
+}
+
+.bluetooth-menu .header .power-button:checked {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.bluetooth-menu .progress-bar,
+.wifi-menu .progress-bar {
+  min-height: 2px;
+  max-height: 2px;
+  color: var(--accent);
+}
+
+.bluetooth-menu .bluetooth-list,
+.wifi-menu .wifi-list {
+  background-color: transparent;
+  padding: 8px 10px;
+  margin: 0;
+}
+
+.bluetooth-menu .section {
+  background-color: transparent;
+}
+
+.bluetooth-menu .section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  padding: 10px 8px 6px 8px;
+}
+
+.bluetooth-menu .bluetooth-item,
+.wifi-menu .wifi-item {
+  min-height: 44px;
+  padding: 8px 12px;
+  margin: 3px 0;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+}
+
+.bluetooth-menu .bluetooth-item:hover,
 .wifi-menu .wifi-item:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    border-radius: 6px;
+  background-color: rgba(var(--surface1-rgb), 0.45);
 }
-.wifi-menu .wifi-item[active=true] {
-    background-color: rgba(255, 255, 255, 0.15);
-    font-size: 14px;
-    border-radius: 6px;
-    min-height: 80px;
+
+.bluetooth-menu .bluetooth-item.active,
+.wifi-menu .wifi-item[active="true"] {
+  background-color: rgba(var(--surface0-rgb), 0.8);
 }
-.wifi-menu .wifi-item .icon     { font-family: 'Segoe Fluent Icons'; font-size: 20px; margin-right: 5px; }
-.wifi-menu .wifi-item .name,
-.wifi-menu .wifi-item .password,
+
+.bluetooth-menu .bluetooth-item .icon,
+.wifi-menu .wifi-item .icon {
+  font-family: "Segoe Fluent Icons";
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--fg-secondary);
+  min-width: 28px;
+  margin-right: 12px;
+}
+
+.bluetooth-menu .bluetooth-item .name,
+.wifi-menu .wifi-item .name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.bluetooth-menu .bluetooth-item .status,
 .wifi-menu .wifi-item .status,
-.wifi-menu .wifi-item .strength { font-family: 'Segoe UI'; font-size: 14px; }
-.wifi-menu .wifi-item .name     { margin-right: 10px; }
-.wifi-menu .wifi-item .password { background-color: transparent; }
-.wifi-menu .wifi-item .controls-container { padding-top: 8px; }
+.wifi-menu .wifi-item .strength {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  padding-top: 2px;
+}
+
+.bluetooth-menu .bluetooth-item .battery {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-secondary);
+  padding-right: 6px;
+}
+
+.bluetooth-menu .bluetooth-item .battery-icon {
+  font-family: "Segoe Fluent Icons";
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--fg-secondary);
+}
+
+.bluetooth-menu .bluetooth-item .battery-icon.low,
+.bluetooth-menu .bluetooth-item .battery-icon.empty {
+  color: var(--red);
+}
+
+.bluetooth-menu .bluetooth-item .controls-container,
+.wifi-menu .wifi-item .controls-container {
+  padding: 10px 0 4px 0;
+}
+
+.bluetooth-menu .bluetooth-item .connect,
 .wifi-menu .wifi-item .connect {
-    background-color: rgba(255, 255, 255, 0.15);
-    padding: 4px 30px;
-    border-radius: 4px;
-    border: none;
-    font-size: 14px;
-}
-.wifi-menu .wifi-item .connect:hover   { background-color: rgba(255, 255, 255, 0.2); }
-.wifi-menu .wifi-item .connect:pressed { background-color: rgba(255, 255, 255, 0.3); }
-.wifi-menu .footer {
-    font-size: 12px;
-    padding: 12px;
-    margin-top: 2px;
-    color: #9399b2;
-    background-color: rgba(17, 17, 27, 0.6);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.wifi-menu .footer .settings-button {
-    font-family: 'Segoe UI';
-    background-color: transparent;
-    border: none;
-    padding: 0 2px;
-    min-width: 26px;
-    min-height: 26px;
-    color: #fff;
-}
-.wifi-menu .footer .refresh-icon {
-    font-family: 'Segoe Fluent Icons';
-    background-color: transparent;
-    border: none;
-    min-width: 26px;
-    min-height: 26px;
-    color: #fff;
-}
-.wifi-menu .footer .refresh-icon:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
+  background-color: rgba(var(--surface1-rgb), 0.7);
+  border: none;
+  border-radius: var(--radius-item);
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
 }
 
-/* ============================================================
-   LANGUAGE WIDGET
-   ============================================================ */
-.language-widget{
-    background-color: var(--crust);
-}
-.language-widget .label,
-.language-widget .label.alt {
-    color: var(--text);
-    font-size: 14px;
-    margin: 0 2px 2 2;
+.bluetooth-menu .bluetooth-item .connect:hover,
+.wifi-menu .wifi-item .connect:hover {
+  background-color: rgba(var(--accent-rgb), 0.3);
 }
 
-.language-menu {
-    background-color: var(--crust);
-    min-width: 300px;
-}
-.language-menu .header {
-    margin-bottom: 2px;
-    padding: 12px;
-    background-color: var(--crust);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.language-menu .footer {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 12px;
-    margin-top: 2px;
-    background-color: var(--crust);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.language-menu .footer:hover {
-    background-color: var(--mantle);
-    color: #fff;
-}
-.language-menu .language-item {
-    padding: 6px 12px;
-    margin: 2px 4px;
-}
-.language-menu .language-item.active {
-    background-color: var(--mantle);
-    border-radius: 4px;
-}
-.language-menu .language-item:hover {
-    background-color: var(--crust);
-}
-.language-menu .language-item.active:hover {
-    background-color: var(--crust);
-    border-radius: 4px;
-}
-.language-menu .language-item .code {
-    font-weight: 900;
-    font-size: 14px;
-    min-width: 40px;
-    text-transform: uppercase;
-}
-.language-menu .language-item .icon {
-    font-size: 16px;
-    margin-right: 8px;
-    color: #fff;
-}
-.language-menu .language-item .name {
-    font-weight: 600;
-    font-family: 'Segoe UI';
-    font-size: 14px;
-}
-.language-menu .language-item .layout {
-    font-weight: 600;
-    font-family: 'Segoe UI';
-    font-size: 12px;
+.wifi-menu .wifi-item .password {
+  background-color: rgba(var(--crust-rgb), 0.6);
+  border: 1px solid var(--surface1);
+  border-radius: var(--radius-item);
+  color: var(--fg);
+  padding: 6px 8px;
 }
 
-   
-/* ============================================================
-   BATTERY WIDGET
-   ============================================================ */
-.battery-widget:hover  { background-color: var(--mantle); }
-.battery-widget        { padding: 0 8px; }
-.battery-widget .label { font-size: 14px; color: var(--text); }
-.battery-widget .icon  { font-size: 14px; margin-right: 3px; }
-
-.battery-widget .icon.status-critical  { color: #ff4444; }
-.battery-widget .label.status-critical { color: #ff6b6b; }
-.battery-widget .icon.status-low       { color: #ff9800; }
-.battery-widget .label.status-low      { color: #ffb74d; }
-.battery-widget .icon.status-medium    { color: #ffc107; }
-.battery-widget .icon.status-high      { color: #8bc34a; }
-.battery-widget .icon.status-full      { color: #4caf50; }
-.battery-widget .icon.status-charging  { color: #00bcd4; }
-.battery-widget .label.status-charging { color: #4dd0e1; }
-
-/* ============================================================
-   WALLPAPERS WIDGET
-   ============================================================ */
-.wallpapers-widget:hover { background-color: var(--crust); }
-.wallpapers-widget       { padding: 0 8px; }
-.wallpapers-widget .icon { 
-    font-size: 16px;
-    color: var(--mauve);
-    padding-bottom: 2px; 
+.bluetooth-menu .error-message,
+.wifi-menu .error-message {
+  font-size: 12px;
+  color: var(--red);
+  background-color: rgba(var(--red-rgb), 0.12);
+  padding: 12px 16px;
 }
 
-/* Wallpapers Gallery */
-/* Note: corner bug at first-loading-image still present */
+/* ── Volume menu ── */
+.audio-menu {
+  min-width: 340px;
+  padding: 8px;
+}
+
+.audio-menu .audio-container {
+  background: transparent;
+  padding: 0 0 8px 0;
+}
+
+.audio-menu .audio-container .device {
+  background-color: transparent;
+  border: none;
+  color: var(--fg-soft);
+  text-align: left;
+  font-size: 12px;
+  padding: 9px 12px;
+  margin: 2px 0;
+  border-radius: var(--radius-pill);
+}
+
+.audio-menu .audio-container .device:hover {
+  background-color: rgba(var(--surface1-rgb), 0.45);
+  color: var(--fg);
+}
+
+.audio-menu .audio-container .device.selected {
+  background-color: rgba(var(--accent-rgb), 0.16);
+  color: var(--fg);
+}
+
+.audio-menu .system-volume-container {
+  background: transparent;
+  border-top: 1px solid rgba(var(--surface0-rgb), 0.9);
+  padding: 12px 4px 4px 4px;
+}
+
+.audio-menu .system-volume-container .volume-slider {
+  border: none;
+}
+
+.audio-menu .toggle-apps {
+  background-color: transparent;
+  border: none;
+  color: var(--fg-secondary);
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: var(--radius-item);
+  margin-left: 8px;
+}
+
+.audio-menu .toggle-apps:hover,
+.audio-menu .toggle-apps.expanded {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+  color: var(--fg);
+}
+
+.audio-menu .apps-container {
+  background-color: rgba(var(--surface0-rgb), 0.35);
+  border-radius: var(--radius-pill);
+  padding: 10px;
+  margin-top: 12px;
+}
+
+.audio-menu .apps-container .app-volume {
+  padding: 4px 0;
+}
+
+.audio-menu .apps-container .app-volume .app-icon-container {
+  min-width: 36px;
+  min-height: 36px;
+  max-width: 36px;
+  max-height: 36px;
+  border-radius: var(--radius-pill);
+  margin-right: 10px;
+}
+
+.audio-menu .apps-container .app-volume .app-icon-container:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+/* ── Systray overflow popup ── */
+.systray-popup {
+  padding: 12px;
+}
+
+.systray-popup .button {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px;
+  margin: 2px;
+}
+
+.systray-popup .button:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+}
+
+.systray-popup .button.drag-over {
+  background-color: rgba(var(--accent-rgb), 0.25);
+}
+
+/* ── Notifications menu (Catelier Mocha palette) ── */
+.notification-menu {
+  min-width: 400px;
+  max-width: 400px;
+  min-height: 600px;
+  max-height: 600px;
+}
+
+.notification-menu .header .title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.notification-menu .header .dnd,
+.notification-menu .header .clear-all {
+  color: var(--fg-soft);
+  padding: 4px 10px;
+  margin-left: 4px;
+  border-radius: var(--radius-item);
+  background-color: rgba(var(--surface0-rgb), 0.7);
+  border: 1px solid rgba(var(--surface1-rgb), 0.4);
+  font-size: 12px;
+}
+
+.notification-menu .header .dnd.active {
+  background-color: rgba(var(--accent-rgb), 0.2);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  color: var(--accent);
+}
+
+.notification-menu .header .dnd:hover,
+.notification-menu .header .clear-all:hover {
+  background-color: rgba(var(--surface1-rgb), 0.8);
+  color: var(--fg);
+}
+
+.notification-menu .contents .section {
+  margin: 8px 12px 12px 12px;
+}
+
+.notification-menu .contents .section-header {
+  padding: 4px 4px 6px 4px;
+}
+
+.notification-menu .contents .section-header .icon {
+  margin-right: 8px;
+}
+
+.notification-menu .contents .section-header .name {
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+
+.notification-menu .contents .section-header .clear-app,
+.notification-menu .contents .item .dismiss {
+  font-size: 10px;
+  color: var(--fg-subtle);
+  padding: 4px;
+  border-radius: var(--radius-item);
+}
+
+.notification-menu .contents .section-header .clear-app:hover,
+.notification-menu .contents .item .dismiss:hover {
+  background-color: rgba(var(--surface1-rgb), 0.6);
+  color: var(--fg);
+}
+
+.notification-menu .contents .item {
+  background-color: rgba(var(--surface0-rgb), 0.45);
+  border: 1px solid rgba(var(--surface0-rgb), 0.8);
+  border-radius: var(--radius-pill);
+  padding: 12px;
+  margin-bottom: 4px;
+}
+
+.notification-menu .contents .item:hover {
+  background-color: rgba(var(--surface1-rgb), 0.45);
+}
+
+.notification-menu .contents .item .hero {
+  margin-bottom: 10px;
+}
+
+.notification-menu .contents .item .avatar {
+  margin-right: 10px;
+}
+
+.notification-menu .contents .item .title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.notification-menu .contents .item .time {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  margin-left: 8px;
+}
+
+.notification-menu .contents .item .dismiss {
+  margin-left: 8px;
+}
+
+.notification-menu .contents .item .body {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--fg-soft);
+  margin-top: 2px;
+  max-height: 57px;
+}
+
+.notification-menu .contents .item .attribution {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  margin-top: 2px;
+}
+
+.notification-menu .contents .item .image {
+  margin-top: 10px;
+}
+
+.notification-menu .contents .more {
+  font-size: 12px;
+  color: var(--accent);
+  padding: 4px 4px 0 4px;
+}
+
+.notification-menu .contents .empty {
+  padding: 48px 0;
+}
+
+.notification-menu .contents .empty .icon {
+  font-size: 40px;
+  color: var(--fg-faint);
+}
+
+.notification-menu .contents .empty .text {
+  font-size: 13px;
+  color: var(--fg-secondary);
+  margin-top: 12px;
+}
+
+.notification-menu .contents .empty .link {
+  font-size: 12px;
+  color: var(--accent);
+  margin-top: 8px;
+}
+
+.notification-menu .footer .label {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* ── Wallpapers gallery ── */
 .wallpapers-gallery-window {
-    background-color: var(--crust);
-    border: 0;
-    margin: 0;
-}
-.wallpapers-gallery-buttons {
-    background-color: transparent;
-    color: var(--text);
-    border: none;
-    font-size: 14px;
-    padding: 6px 0;
-    border-radius: 8px;
-    margin: 0 8px 8px;
-    width: 440px;
-}
-.wallpapers-gallery-buttons:hover { background-color: var(--mantle); }
-.wallpapers-gallery-image         { border: 4px solid transparent; border-radius: 16px; }
-.wallpapers-gallery-image:hover   { border: 2px solid var(--surface1); }
-.wallpapers-gallery-image.focused { border: 2px solid var(--teal); }
-
-/* ============================================================
-   POWER MENU
-   ============================================================ */
-.power-menu-widget {
-    margin-right: 0px;
-}
-.power-menu-widget:hover {
-    background-color: var(--crust);
+  background-color: rgba(var(--popup-rgb), 0.94);
+  margin: 16px;
+  border-radius: var(--radius-outer);
+  border: 1px solid var(--surface0);
 }
 
-.power-menu-widget .label {
-    color: var(--text);
-    font-size: 16px;
-    padding-left: 2px;
-    padding-right: 2px;
-    padding-bottom: 2px;
+.wallpapers-gallery-image {
+  border: 2px solid var(--surface0);
+  border-radius: var(--radius-pill);
 }
-.power-menu-widget .label:hover {
-    color: var(--maroon);
+
+.wallpapers-gallery-image:hover {
+  border: 2px solid var(--accent);
 }
+
+/* ── Power menu (Current fullscreen overlay, Catelier Mocha palette) ── */
 .power-menu-popup {
-    background-color: transparent;
+  background-color: transparent;
 }
+
 .power-menu-popup .button {
-    padding: 0;
-    width: 180px;
-    height: 230px;
-    border-radius: 8px;
-    background-color: rgba(30, 30, 46, 0.35);
-    margin: 5px;
+  padding: 0;
+  width: 180px;
+  height: 230px;
+  border-radius: var(--radius-outer);
+  background-color: rgba(var(--base-rgb), 0.55);
+  border: 1px solid rgba(var(--surface0-rgb), 0.8);
+  margin: 5px;
 }
+
 .power-menu-popup .button.hover {
-    background-color: rgba(30, 30, 46, 0.95);
+  background-color: rgba(var(--surface0-rgb), 0.92);
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
 }
+
 .power-menu-popup .button .label {
-    margin-top: 35px;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text);
+  margin-top: 35px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
 }
+
 .power-menu-popup .button .icon {
-    font-size: 64px;
-    font-family: "JetBrainsMono NFP";
-    padding-top: 5px;
+  font-size: 64px;
+  font-family: var(--font-icon);
+  padding-top: 5px;
 }
+
 .power-menu-popup .button.shutdown .icon {
-    color: var(--red);
+  color: var(--red);
 }
+
 .power-menu-popup .button.restart .icon {
-    color: var(--blue);
+  color: var(--blue);
 }
+
 .power-menu-popup .button.lock .icon {
-    color: var(--green);
+  color: var(--green);
 }
+
 .power-menu-popup .button.signout .icon {
-    color: var(--flamingo);
+  color: var(--flamingo);
 }
-.power-menu-popup .button.hibernate .icon {
-    color: var(--mauve);
-}
+
 .power-menu-popup .button.sleep .icon {
-    color: var(--yellow);
+  color: var(--yellow);
 }
+
 .power-menu-popup .button.cancel .icon {
-    padding: 0;
-    margin: 0;
+  padding: 0;
+  margin: 0;
 }
+
 .power-menu-popup .button.cancel .label {
-    color: var(--red);
-    margin: 0;
+  color: var(--red);
+  margin: 0;
 }
+
 .power-menu-popup .button.cancel {
-    height: 32px;
-    width: 560px;
-    border-radius: 4px;
+  height: 36px;
+  width: 560px;
+  border-radius: var(--radius-pill);
 }
+
 .uptime {
-    font-size: 15px;
-    margin-bottom: 20px;
-    color: var(--text);
-    font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: var(--fg-soft);
+  font-weight: 600;
 }
-/* ============================================================
-   NOTIFICATIONS
-   ============================================================ */
-.notification-widget:hover     { background-color: var(--crust); }

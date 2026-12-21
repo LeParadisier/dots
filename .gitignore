@@ -1,9 +1,15 @@
-Examples/
+Autohotkey/
 Vivaldi mods/
 fastfetch/
 komorebi/applications.json
 komorebi/komorebi.bar.json
+komorebi/komorebi.ahk.backup
 yasb/config.yaml.backup
 yasb/styles.css.backup
 yasb/alarms.json
 yasb/yasb.log
+yasb/yasb.log.1
+openlogi/
+antigravity-proxy/
+yasb/
+/.config.code-workspace
